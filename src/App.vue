@@ -11,16 +11,24 @@ import {
 const isScrolled = ref(false)
 const scrollProgress = ref(0)
 const heroParallax = ref(0)
+const heroBlur = ref(0)
+const heroTextOpacity = ref(1)
+const heroTextShift = ref(0)
 const mobileMenuOpen = ref(false)
 const activePhoto = ref<GalleryItem | null>(null)
 const img = (name: string) => `./images/${name}`
 
 function onScroll() {
   const y = window.scrollY
+  const vh = Math.max(window.innerHeight, 600)
   isScrolled.value = y > 48
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight
   scrollProgress.value = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0
-  heroParallax.value = Math.min(y * 0.22, 160)
+  const heroRatio = Math.min(1, Math.max(0, y / (vh * 0.85)))
+  heroParallax.value = Math.min(y * 0.24, 180)
+  heroBlur.value = Number((heroRatio * 12).toFixed(2))
+  heroTextOpacity.value = Number(Math.max(0, 1 - heroRatio * 1.25).toFixed(3))
+  heroTextShift.value = Math.round(heroRatio * -46)
 }
 
 function closeMobileMenu() {
@@ -117,7 +125,11 @@ onUnmounted(() => {
         <div class="hero-media">
           <div
             class="hero-media-parallax"
-            :style="{ transform: `translate3d(0, ${heroParallax}px, 0)` }"
+            :style="{
+              transform: `translate3d(0, ${heroParallax}px, 0) scale(${1 + heroBlur * 0.005})`,
+              filter: `blur(${heroBlur}px)`,
+              opacity: Math.max(0.32, 1 - heroBlur * 0.055),
+            }"
           >
             <img
               :src="img('hero.jpg')"
@@ -127,7 +139,14 @@ onUnmounted(() => {
         </div>
         <div class="hero-scrim" aria-hidden="true"></div>
 
-        <div class="container hero-content">
+        <div
+          class="container hero-content"
+          :style="{
+            opacity: heroTextOpacity,
+            transform: `translate3d(0, ${heroTextShift}px, 0)`,
+            filter: `blur(${(heroBlur * 0.65).toFixed(2)}px)`,
+          }"
+        >
           <div class="hero-kicker">{{ DOJO_INFO.lineage }}・高雄</div>
           <h1 class="hero-title">{{ DOJO_INFO.name }}</h1>
           <p class="hero-tagline">{{ DOJO_INFO.tagline }}</p>
@@ -158,6 +177,8 @@ onUnmounted(() => {
           </div>
         </div>
       </section>
+
+      <div class="mist-seam mist-seam-to-paper" aria-hidden="true"></div>
 
       <!-- 2. Winter Camp Spotlight (Warm Paper) -->
       <section id="winter-camp" class="band-paper section-pad">
@@ -315,8 +336,10 @@ onUnmounted(() => {
       </section>
 
       <!-- 5. YouTube Cinema Hub (Dark + Google Sheet CMS) -->
+      <div class="mist-seam mist-seam-to-ink" aria-hidden="true"></div>
       <VideoHub />
 
+      <div class="mist-seam mist-seam-ink-to-paper" aria-hidden="true"></div>
       <!-- 6. Photo Gallery (Warm Paper) -->
       <section id="gallery" class="band-paper section-pad">
         <div class="container">
