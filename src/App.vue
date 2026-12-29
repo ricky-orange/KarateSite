@@ -11,6 +11,7 @@ import {
 const isScrolled = ref(false)
 const mobileMenuOpen = ref(false)
 const activePhoto = ref<GalleryItem | null>(null)
+const img = (name: string) => `./images/${name}`
 
 function onScroll() {
   isScrolled.value = window.scrollY > 48
@@ -102,7 +103,7 @@ onUnmounted(() => {
       <section class="hero">
         <div class="hero-media">
           <img
-            src="./images/hero.jpg"
+            :src="img('hero.jpg')"
             alt="高雄文化空手道館學員與教練同步練習"
           />
         </div>
@@ -146,7 +147,7 @@ onUnmounted(() => {
           <article class="camp-card">
             <div class="camp-media">
               <img
-                src="./images/mood-gi.jpg"
+                :src="img('mood-gi.jpg')"
                 alt="折疊整齊的空手道服與黑帶，晨光灑落溫潤木地板"
               />
               <span class="camp-badge">寒假班招生中</span>
@@ -193,7 +194,7 @@ onUnmounted(() => {
         <div class="container philosophy-grid">
           <div class="philosophy-photo">
             <img
-              src="./images/story.jpg"
+              :src="img('story.jpg')"
               alt="教練與小黃帶學員在戰氣掛軸前微笑對拳"
             />
             <div class="philosophy-caption">
@@ -252,7 +253,7 @@ onUnmounted(() => {
           <div class="programs-grid">
             <article class="program-card">
               <img
-                src="./images/kids-lineup.jpg"
+                :src="img('kids-lineup.jpg')"
                 alt="四位小朋友在道館排成一列練習正拳"
               />
               <div class="program-card-body">
@@ -266,7 +267,7 @@ onUnmounted(() => {
 
             <article class="program-card">
               <img
-                src="./images/belt-ceremony.jpg"
+                :src="img('belt-ceremony.jpg')"
                 alt="教練將黃帶授予晉級的小學員"
               />
               <div class="program-card-body">
@@ -280,7 +281,7 @@ onUnmounted(() => {
 
             <article class="program-card">
               <img
-                src="./images/self-defense.jpg"
+                :src="img('self-defense.jpg')"
                 alt="教練示範護身壓制技術"
               />
               <div class="program-card-body">
