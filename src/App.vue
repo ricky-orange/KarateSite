@@ -1,0 +1,462 @@
+<script setup lang="ts">
+import { onMounted, onUnmounted, ref } from 'vue'
+import VideoHub from './components/VideoHub.vue'
+import {
+  DOJO_INFO,
+  GALLERY_ITEMS,
+  SCHEDULE_ITEMS,
+  type GalleryItem,
+} from './config/dojo'
+
+const isScrolled = ref(false)
+const mobileMenuOpen = ref(false)
+const activePhoto = ref<GalleryItem | null>(null)
+
+function onScroll() {
+  isScrolled.value = window.scrollY > 48
+}
+
+function closeMobileMenu() {
+  mobileMenuOpen.value = false
+}
+
+function openPhoto(item: GalleryItem) {
+  activePhoto.value = item
+  document.body.style.overflow = 'hidden'
+}
+
+function closePhoto() {
+  activePhoto.value = null
+  document.body.style.overflow = ''
+}
+
+function onKeyDown(e: KeyboardEvent) {
+  if (e.key === 'Escape' && activePhoto.value) {
+    closePhoto()
+  }
+}
+
+onMounted(() => {
+  onScroll()
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('keydown', onKeyDown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  window.removeEventListener('keydown', onKeyDown)
+  document.body.style.overflow = ''
+})
+</script>
+
+<template>
+  <div>
+    <!-- Navigation -->
+    <header class="site-header" :class="{ scrolled: isScrolled || mobileMenuOpen }">
+      <div class="container header-inner">
+        <a href="#top" class="brand" @click="closeMobileMenu">
+          <span class="hanko-seal" aria-hidden="true">文</span>
+          <span class="brand-text">
+            <span class="brand-name">{{ DOJO_INFO.name }}</span>
+            <span class="brand-sub">{{ DOJO_INFO.englishName }}</span>
+          </span>
+        </a>
+
+        <nav class="nav-links" aria-label="主選單">
+          <a href="#winter-camp">寒假班</a>
+          <a href="#philosophy">道館精神</a>
+          <a href="#programs">親子課程</a>
+          <a href="#videos">教學影音</a>
+          <a href="#gallery">道場紀實</a>
+          <a href="#contact" class="nav-cta">課表與聯絡</a>
+        </nav>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="開啟選單"
+          :aria-expanded="mobileMenuOpen"
+          @click="mobileMenuOpen = !mobileMenuOpen"
+        >
+          <svg v-if="!mobileMenuOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg v-else width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-drawer" :class="{ open: mobileMenuOpen }">
+        <a href="#winter-camp" @click="closeMobileMenu">寒假班招生中</a>
+        <a href="#philosophy" @click="closeMobileMenu">道館精神</a>
+        <a href="#programs" @click="closeMobileMenu">親子與課程特色</a>
+        <a href="#videos" @click="closeMobileMenu">教學影音館</a>
+        <a href="#gallery" @click="closeMobileMenu">道場紀實</a>
+        <a href="#contact" @click="closeMobileMenu">課表、交通與聯絡</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. Hero (Cinematic Dark) -->
+      <section class="hero">
+        <div class="hero-media">
+          <img
+            src="./images/hero.jpg"
+            alt="高雄文化空手道館學員與教練同步練習"
+          />
+        </div>
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <div class="hero-kicker">{{ DOJO_INFO.lineage }}・高雄</div>
+          <h1 class="hero-title">{{ DOJO_INFO.name }}</h1>
+          <p class="hero-tagline">{{ DOJO_INFO.tagline }}</p>
+          <p class="hero-desc">{{ DOJO_INFO.heroSubtitle }}</p>
+
+          <div class="hero-actions">
+            <a :href="DOJO_INFO.phoneHref" class="btn btn-primary">
+              來電預約體驗 {{ DOJO_INFO.phoneDisplay }}
+            </a>
+            <a href="#winter-camp" class="btn btn-ghost-light">
+              寒假班招生中（早上 09:30）
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div>
+              <strong>道館位置</strong>
+              {{ DOJO_INFO.address }}
+            </div>
+            <div>
+              <strong>平日上課</strong>
+              19:30 ～ 21:00
+            </div>
+            <div>
+              <strong>週六上課</strong>
+              09:30 ～ 11:00 ／ 19:30 ～ 21:00
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Winter Camp Spotlight (Warm Paper) -->
+      <section id="winter-camp" class="band-paper section-pad">
+        <div class="container">
+          <article class="camp-card">
+            <div class="camp-media">
+              <img
+                src="./images/mood-gi.jpg"
+                alt="折疊整齊的空手道服與黑帶，晨光灑落溫潤木地板"
+              />
+              <span class="camp-badge">寒假班招生中</span>
+            </div>
+
+            <div class="camp-body">
+              <div class="eyebrow">Winter Program</div>
+              <h2 class="section-title">把這個寒假，留給專注與成長</h2>
+              <p class="section-lead">
+                不需要武術基礎，從最基本的禮節、站姿與身體協調出發，陪孩子度過充實有精神的早晨。
+              </p>
+
+              <div class="camp-time-box">
+                <div class="camp-time-label">寒假班專屬時段</div>
+                <div class="camp-time-value">早上 09:30 ～ 11:00</div>
+              </div>
+
+              <ul class="camp-points">
+                <li>零基礎友善，適合初次接觸空手道的孩子與親子家庭</li>
+                <li>融合傳統禮儀與現代運動學理，循序漸進訓練核心與協調</li>
+                <li>小班細心指導，重視安全防護與正確發力習慣</li>
+              </ul>
+
+              <div class="camp-actions">
+                <a :href="DOJO_INFO.phoneHref" class="btn btn-primary">
+                  撥打 {{ DOJO_INFO.phoneDisplay }} 報名
+                </a>
+                <a
+                  :href="DOJO_INFO.facebookUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-outline-ink"
+                >
+                  前往 Facebook 私訊詢問
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Philosophy & Lineage (Paper) -->
+      <section id="philosophy" class="band-paper section-pad" style="padding-top: 0">
+        <div class="container philosophy-grid">
+          <div class="philosophy-photo">
+            <img
+              src="./images/story.jpg"
+              alt="教練與小黃帶學員在戰氣掛軸前微笑對拳"
+            />
+            <div class="philosophy-caption">
+              在嚴謹與溫度之間，陪孩子建立一輩子受用的身體與品格。
+            </div>
+          </div>
+
+          <div>
+            <div class="eyebrow">Philosophy</div>
+            <h2 class="section-title">
+              松濤流的沉穩底蘊，<br />
+              結合現代運動學理的科學訓練
+            </h2>
+            <p class="section-lead">
+              空手道不只是揮拳與踢腿。在高雄文化空手道館，我們從每一次進場鞠躬、呼吸與重心調整開始，讓孩子與大人都能在安全、有條理的環境中持續進步。
+            </p>
+
+            <div class="pillars">
+              <div class="pillar">
+                <div class="pillar-num">01</div>
+                <div>
+                  <h3>修身與禮節</h3>
+                  <p>尊重師長、愛護道友，透過重複且專注的練習，培養穩定情緒與自律習慣。</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-num">02</div>
+                <div>
+                  <h3>護身與實戰應用</h3>
+                  <p>從距離感、反應速度到基礎防身脫困，建立冷靜判斷與自我保護的能力。</p>
+                </div>
+              </div>
+              <div class="pillar">
+                <div class="pillar-num">03</div>
+                <div>
+                  <h3>現代運動學理</h3>
+                  <p>拆解切腰、重心配置與中軸穩定，減少錯誤代償與受傷風險，讓不同年齡都能學得扎實。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Family & Programs (Soft Recessed Paper) -->
+      <section id="programs" class="band-paper-deep section-pad">
+        <div class="container">
+          <div class="section-head-center">
+            <div class="eyebrow">For Families</div>
+            <h2 class="section-title">陪孩子一步一步，看見自己的改變</h2>
+            <p class="section-lead">
+              我們重視每一個階段的基礎與成就感，從第一記正拳到第一條色帶，讓學習成為孩子期待的每週時光。
+            </p>
+          </div>
+
+          <div class="programs-grid">
+            <article class="program-card">
+              <img
+                src="./images/kids-lineup.jpg"
+                alt="四位小朋友在道館排成一列練習正拳"
+              />
+              <div class="program-card-body">
+                <div class="program-tag">兒童與基礎班</div>
+                <h3>專注力・協調性・基本禮儀</h3>
+                <p>
+                  以清楚好懂的步驟帶領孩子認識站姿、出拳與呼吸節奏，在團體練習中學會傾聽與配合。
+                </p>
+              </div>
+            </article>
+
+            <article class="program-card">
+              <img
+                src="./images/belt-ceremony.jpg"
+                alt="教練將黃帶授予晉級的小學員"
+              />
+              <div class="program-card-body">
+                <div class="program-tag">分級與升帶</div>
+                <h3>讓每一次努力都被看見</h3>
+                <p>
+                  透過清楚的級位與型（Kata）目標，孩子在一次次晉級中累積真實的自信心，而非空泛的鼓勵。
+                </p>
+              </div>
+            </article>
+
+            <article class="program-card">
+              <img
+                src="./images/self-defense.jpg"
+                alt="教練示範護身壓制技術"
+              />
+              <div class="program-card-body">
+                <div class="program-tag">親子與全齡進階</div>
+                <h3>紮實護身與防身觀念</h3>
+                <p>
+                  從安全倒法、距離判斷到實用的護身控制技巧，歡迎父母與孩子一起感受武道的紀律與活力。
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. YouTube Cinema Hub (Dark + Google Sheet CMS) -->
+      <VideoHub />
+
+      <!-- 6. Photo Gallery (Warm Paper) -->
+      <section id="gallery" class="band-paper section-pad">
+        <div class="container">
+          <div class="section-head-center">
+            <div class="eyebrow">Moments</div>
+            <h2 class="section-title">道場紀實</h2>
+            <p class="section-lead">
+              沒有華麗浮誇的擺拍，只有每一堂課裡專注的眼神、彼此扶持的身影與汗水。
+            </p>
+          </div>
+
+          <div class="gallery-grid">
+            <button
+              v-for="item in GALLERY_ITEMS"
+              :key="item.src"
+              type="button"
+              class="gallery-tile"
+              :class="{ 'tile-wide': item.layout === 'wide' }"
+              @click="openPhoto(item)"
+            >
+              <img :src="item.src" :alt="item.alt" loading="lazy" />
+              <div class="gallery-overlay">
+                <span>{{ item.tag }}</span>
+                <p>{{ item.caption }}</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Schedule, Map & Contact (Dark Closing Band) -->
+      <section id="contact" class="band-ink section-pad">
+        <div class="container">
+          <div class="video-hub-top" style="margin-bottom: 2.2rem">
+            <div>
+              <div class="eyebrow">Schedule &amp; Visit</div>
+              <h2 class="section-title">上課時間與交通資訊</h2>
+              <p class="section-lead">
+                歡迎先來電預約體驗，或直接到館感受上課氛圍。
+              </p>
+            </div>
+            <a :href="DOJO_INFO.phoneHref" class="btn btn-primary">
+              立即致電 {{ DOJO_INFO.phoneDisplay }}
+            </a>
+          </div>
+
+          <div class="schedule-grid">
+            <div
+              v-for="slot in SCHEDULE_ITEMS"
+              :key="slot.label"
+              class="schedule-card"
+              :class="{ 'is-camp': slot.highlight }"
+            >
+              <div class="schedule-label">{{ slot.label }}</div>
+              <div class="schedule-day">{{ slot.day }}</div>
+              <div class="schedule-time">{{ slot.time }}</div>
+              <div class="schedule-note">{{ slot.note }}</div>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="contact-item-label">Address｜道館地址</div>
+                <a
+                  :href="DOJO_INFO.googleMapUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="contact-item-value"
+                >
+                  {{ DOJO_INFO.address }} ↗
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-label">Phone｜聯絡電話</div>
+                <a :href="DOJO_INFO.phoneHref" class="contact-item-value">
+                  {{ DOJO_INFO.phoneDisplay }}
+                </a>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-item-label">Lineage｜流派與理念</div>
+                <div class="contact-item-value" style="pointer-events: none">
+                  {{ DOJO_INFO.lineage }}・{{ DOJO_INFO.tagline }}
+                </div>
+              </div>
+
+              <div class="contact-item" style="border-bottom: none; padding-bottom: 0">
+                <div class="contact-item-label">Social｜社群頻道</div>
+                <div class="social-row">
+                  <a
+                    :href="DOJO_INFO.facebookUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-chip"
+                  >
+                    Facebook 高雄文化空手道館
+                  </a>
+                  <a
+                    :href="DOJO_INFO.instagramUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-chip"
+                  >
+                    Instagram {{ DOJO_INFO.instagramHandle }}
+                  </a>
+                  <a
+                    :href="DOJO_INFO.youtubeUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="social-chip"
+                  >
+                    YouTube 教學頻道
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="map-frame">
+              <iframe
+                :src="DOJO_INFO.googleMapEmbedUrl"
+                title="高雄文化空手道館 Google 地圖"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        © {{ new Date().getFullYear() }} {{ DOJO_INFO.name }} · {{ DOJO_INFO.lineage }} · {{ DOJO_INFO.address }}
+      </div>
+    </footer>
+
+    <!-- Gallery Lightbox -->
+    <div
+      v-if="activePhoto"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="activePhoto.alt"
+      @click.self="closePhoto"
+    >
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="關閉照片"
+        @click="closePhoto"
+      >
+        ×
+      </button>
+      <div class="lightbox-img-wrap">
+        <img :src="activePhoto.src" :alt="activePhoto.alt" />
+        <p>{{ activePhoto.tag }} — {{ activePhoto.caption }}</p>
+      </div>
+    </div>
+  </div>
+</template>
