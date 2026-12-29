@@ -25,7 +25,7 @@ function onScroll() {
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight
   scrollProgress.value = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0
   const heroRatio = Math.min(1, Math.max(0, y / (vh * 0.85)))
-  heroParallax.value = Math.min(y * 0.24, 180)
+  heroParallax.value = Math.min(y * 0.36, 260)
   heroBlur.value = Number((heroRatio * 12).toFixed(2))
   heroTextOpacity.value = Number(Math.max(0, 1 - heroRatio * 1.25).toFixed(3))
   heroTextShift.value = Math.round(heroRatio * -46)
@@ -188,6 +188,7 @@ onUnmounted(() => {
               <img
                 :src="img('mood-gi.jpg')"
                 alt="折疊整齊的空手道服與黑帶，晨光灑落溫潤木地板"
+                v-parallax="{ speed: -0.14, scale: 1.2 }"
               />
               <span class="camp-badge">寒假班招生中</span>
             </div>
@@ -232,10 +233,13 @@ onUnmounted(() => {
       <section id="philosophy" class="band-paper section-pad" style="padding-top: 0">
         <div class="container philosophy-grid">
           <div class="philosophy-photo" v-reveal="{ variant: 'left' }">
-            <img
-              :src="img('story.jpg')"
-              alt="教練與小黃帶學員在戰氣掛軸前微笑對拳"
-            />
+            <div class="philosophy-photo-frame">
+              <img
+                :src="img('story.jpg')"
+                alt="教練與小黃帶學員在戰氣掛軸前微笑對拳"
+                v-parallax="{ speed: -0.13, scale: 1.18 }"
+              />
+            </div>
             <div class="philosophy-caption">
               在嚴謹與溫度之間，陪孩子建立一輩子受用的身體與品格。
             </div>
@@ -291,10 +295,13 @@ onUnmounted(() => {
 
           <div class="programs-grid">
             <article class="program-card" v-reveal="0">
-              <img
-                :src="img('kids-lineup.jpg')"
-                alt="四位小朋友在道館排成一列練習正拳"
-              />
+              <div class="program-card-media">
+                <img
+                  :src="img('kids-lineup.jpg')"
+                  alt="四位小朋友在道館排成一列練習正拳"
+                  v-parallax="{ speed: -0.11, scale: 1.18 }"
+                />
+              </div>
               <div class="program-card-body">
                 <div class="program-tag">兒童與基礎班</div>
                 <h3>專注力・協調性・基本禮儀</h3>
@@ -305,10 +312,13 @@ onUnmounted(() => {
             </article>
 
             <article class="program-card" v-reveal="110">
-              <img
-                :src="img('belt-ceremony.jpg')"
-                alt="教練將黃帶授予晉級的小學員"
-              />
+              <div class="program-card-media">
+                <img
+                  :src="img('belt-ceremony.jpg')"
+                  alt="教練將黃帶授予晉級的小學員"
+                  v-parallax="{ speed: -0.14, scale: 1.2 }"
+                />
+              </div>
               <div class="program-card-body">
                 <div class="program-tag">分級與升帶</div>
                 <h3>讓每一次努力都被看見</h3>
@@ -319,10 +329,13 @@ onUnmounted(() => {
             </article>
 
             <article class="program-card" v-reveal="220">
-              <img
-                :src="img('self-defense.jpg')"
-                alt="教練示範護身壓制技術"
-              />
+              <div class="program-card-media">
+                <img
+                  :src="img('self-defense.jpg')"
+                  alt="教練示範護身壓制技術"
+                  v-parallax="{ speed: -0.09, scale: 1.16 }"
+                />
+              </div>
               <div class="program-card-body">
                 <div class="program-tag">親子與全齡進階</div>
                 <h3>紮實護身與防身觀念</h3>
@@ -361,7 +374,12 @@ onUnmounted(() => {
               v-reveal="{ variant: 'scale', delay: (idx % 3) * 80 }"
               @click="openPhoto(item)"
             >
-              <img :src="item.src" :alt="item.alt" loading="lazy" />
+              <img
+                :src="item.src"
+                :alt="item.alt"
+                loading="lazy"
+                v-parallax="{ speed: idx % 2 === 0 ? -0.1 : -0.14, scale: 1.18 }"
+              />
               <div class="gallery-overlay">
                 <span>{{ item.tag }}</span>
                 <p>{{ item.caption }}</p>

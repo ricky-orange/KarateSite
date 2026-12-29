@@ -486,6 +486,7 @@ button {
 .camp-media {
   position: relative;
   min-height: 320px;
+  overflow: hidden;
 }
 
 .camp-media img {
@@ -589,13 +590,19 @@ button {
   pointer-events: none;
 }
 
+.philosophy-photo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 22px 48px rgba(24, 21, 16, 0.14);
+}
+
 .philosophy-photo img {
   position: relative;
   width: 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
-  border-radius: var(--radius-sm);
-  box-shadow: 0 22px 48px rgba(24, 21, 16, 0.14);
+  display: block;
 }
 
 .philosophy-caption {
@@ -677,9 +684,14 @@ button {
   box-shadow: 0 20px 44px rgba(24, 21, 16, 0.1);
 }
 
+.program-card-media {
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+}
+
 .program-card img {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: 100%;
   object-fit: cover;
   object-position: center 22%;
 }
