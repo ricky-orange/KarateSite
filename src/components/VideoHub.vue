@@ -63,7 +63,7 @@ onUnmounted(() => {
 <template>
   <section id="videos" class="band-ink section-pad">
     <div class="container">
-      <div class="video-hub-top">
+      <div class="video-hub-top" v-reveal>
         <div>
           <div class="eyebrow">Video Archive</div>
           <h2 class="section-title">教學影音館</h2>
@@ -81,7 +81,7 @@ onUnmounted(() => {
         </a>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="影片分類篩選">
+      <div class="filter-bar" role="tablist" aria-label="影片分類篩選" v-reveal="{ delay: 80 }">
         <button
           v-for="cat in VIDEO_CATEGORIES"
           :key="cat"
@@ -98,10 +98,11 @@ onUnmounted(() => {
 
       <div class="video-grid">
         <button
-          v-for="video in filteredVideos"
+          v-for="(video, idx) in filteredVideos"
           :key="video.id"
           type="button"
           class="video-card"
+          v-reveal="{ delay: (idx % 3) * 70 }"
           @click="openVideo(video)"
         >
           <div class="video-thumb">

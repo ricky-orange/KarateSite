@@ -9,12 +9,18 @@ import {
 } from './config/dojo'
 
 const isScrolled = ref(false)
+const scrollProgress = ref(0)
+const heroParallax = ref(0)
 const mobileMenuOpen = ref(false)
 const activePhoto = ref<GalleryItem | null>(null)
 const img = (name: string) => `./images/${name}`
 
 function onScroll() {
-  isScrolled.value = window.scrollY > 48
+  const y = window.scrollY
+  isScrolled.value = y > 48
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+  scrollProgress.value = maxScroll > 0 ? Math.min(100, Math.max(0, (y / maxScroll) * 100)) : 0
+  heroParallax.value = Math.min(y * 0.22, 160)
 }
 
 function closeMobileMenu() {
@@ -52,6 +58,13 @@ onUnmounted(() => {
 
 <template>
   <div>
+    <!-- Scroll Progress Hairline -->
+    <div
+      class="scroll-progress"
+      :style="{ width: `${scrollProgress}%` }"
+      aria-hidden="true"
+    ></div>
+
     <!-- Navigation -->
     <header class="site-header" :class="{ scrolled: isScrolled || mobileMenuOpen }">
       <div class="container header-inner">
@@ -102,10 +115,15 @@ onUnmounted(() => {
       <!-- 1. Hero (Cinematic Dark) -->
       <section class="hero">
         <div class="hero-media">
-          <img
-            :src="img('hero.jpg')"
-            alt="高雄文化空手道館學員與教練同步練習"
-          />
+          <div
+            class="hero-media-parallax"
+            :style="{ transform: `translate3d(0, ${heroParallax}px, 0)` }"
+          >
+            <img
+              :src="img('hero.jpg')"
+              alt="高雄文化空手道館學員與教練同步練習"
+            />
+          </div>
         </div>
         <div class="hero-scrim" aria-hidden="true"></div>
 
@@ -144,7 +162,7 @@ onUnmounted(() => {
       <!-- 2. Winter Camp Spotlight (Warm Paper) -->
       <section id="winter-camp" class="band-paper section-pad">
         <div class="container">
-          <article class="camp-card">
+          <article class="camp-card" v-reveal="{ variant: 'scale' }">
             <div class="camp-media">
               <img
                 :src="img('mood-gi.jpg')"
@@ -192,7 +210,7 @@ onUnmounted(() => {
       <!-- 3. Philosophy & Lineage (Paper) -->
       <section id="philosophy" class="band-paper section-pad" style="padding-top: 0">
         <div class="container philosophy-grid">
-          <div class="philosophy-photo">
+          <div class="philosophy-photo" v-reveal="{ variant: 'left' }">
             <img
               :src="img('story.jpg')"
               alt="教練與小黃帶學員在戰氣掛軸前微笑對拳"
@@ -202,7 +220,7 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <div>
+          <div v-reveal="{ variant: 'right', delay: 100 }">
             <div class="eyebrow">Philosophy</div>
             <h2 class="section-title">
               松濤流的沉穩底蘊，<br />
@@ -242,7 +260,7 @@ onUnmounted(() => {
       <!-- 4. Family & Programs (Soft Recessed Paper) -->
       <section id="programs" class="band-paper-deep section-pad">
         <div class="container">
-          <div class="section-head-center">
+          <div class="section-head-center" v-reveal>
             <div class="eyebrow">For Families</div>
             <h2 class="section-title">陪孩子一步一步，看見自己的改變</h2>
             <p class="section-lead">
@@ -251,7 +269,7 @@ onUnmounted(() => {
           </div>
 
           <div class="programs-grid">
-            <article class="program-card">
+            <article class="program-card" v-reveal="0">
               <img
                 :src="img('kids-lineup.jpg')"
                 alt="四位小朋友在道館排成一列練習正拳"
@@ -265,7 +283,7 @@ onUnmounted(() => {
               </div>
             </article>
 
-            <article class="program-card">
+            <article class="program-card" v-reveal="110">
               <img
                 :src="img('belt-ceremony.jpg')"
                 alt="教練將黃帶授予晉級的小學員"
@@ -279,7 +297,7 @@ onUnmounted(() => {
               </div>
             </article>
 
-            <article class="program-card">
+            <article class="program-card" v-reveal="220">
               <img
                 :src="img('self-defense.jpg')"
                 alt="教練示範護身壓制技術"
@@ -302,7 +320,7 @@ onUnmounted(() => {
       <!-- 6. Photo Gallery (Warm Paper) -->
       <section id="gallery" class="band-paper section-pad">
         <div class="container">
-          <div class="section-head-center">
+          <div class="section-head-center" v-reveal>
             <div class="eyebrow">Moments</div>
             <h2 class="section-title">道場紀實</h2>
             <p class="section-lead">
@@ -312,11 +330,12 @@ onUnmounted(() => {
 
           <div class="gallery-grid">
             <button
-              v-for="item in GALLERY_ITEMS"
+              v-for="(item, idx) in GALLERY_ITEMS"
               :key="item.src"
               type="button"
               class="gallery-tile"
               :class="{ 'tile-wide': item.layout === 'wide' }"
+              v-reveal="{ variant: 'scale', delay: (idx % 3) * 80 }"
               @click="openPhoto(item)"
             >
               <img :src="item.src" :alt="item.alt" loading="lazy" />
@@ -332,7 +351,7 @@ onUnmounted(() => {
       <!-- 7. Schedule, Map & Contact (Dark Closing Band) -->
       <section id="contact" class="band-ink section-pad">
         <div class="container">
-          <div class="video-hub-top" style="margin-bottom: 2.2rem">
+          <div class="video-hub-top" style="margin-bottom: 2.2rem" v-reveal>
             <div>
               <div class="eyebrow">Schedule &amp; Visit</div>
               <h2 class="section-title">上課時間與交通資訊</h2>
@@ -347,10 +366,11 @@ onUnmounted(() => {
 
           <div class="schedule-grid">
             <div
-              v-for="slot in SCHEDULE_ITEMS"
+              v-for="(slot, idx) in SCHEDULE_ITEMS"
               :key="slot.label"
               class="schedule-card"
               :class="{ 'is-camp': slot.highlight }"
+              v-reveal="idx * 80"
             >
               <div class="schedule-label">{{ slot.label }}</div>
               <div class="schedule-day">{{ slot.day }}</div>
@@ -359,7 +379,7 @@ onUnmounted(() => {
             </div>
           </div>
 
-          <div class="contact-grid">
+          <div class="contact-grid" v-reveal="{ delay: 120 }">
             <div class="contact-list">
               <div class="contact-item">
                 <div class="contact-item-label">Address｜道館地址</div>
