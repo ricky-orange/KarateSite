@@ -77,7 +77,13 @@ onUnmounted(() => {
     <header class="site-header" :class="{ scrolled: isScrolled || mobileMenuOpen }">
       <div class="container header-inner">
         <a href="#top" class="brand" @click="closeMobileMenu">
-          <span class="hanko-seal" aria-hidden="true"><span>戰</span><span>氣</span></span>
+          <img
+            :src="img('hanko-seal.png')"
+            alt="文化空手印章"
+            class="hanko-seal-img"
+            width="40"
+            height="40"
+          />
           <span class="brand-text">
             <span class="brand-name">{{ DOJO_INFO.name }}</span>
             <span class="brand-sub">{{ DOJO_INFO.englishName }}</span>
