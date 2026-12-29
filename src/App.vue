@@ -77,7 +77,7 @@ onUnmounted(() => {
     <header class="site-header" :class="{ scrolled: isScrolled || mobileMenuOpen }">
       <div class="container header-inner">
         <a href="#top" class="brand" @click="closeMobileMenu">
-          <span class="hanko-seal" aria-hidden="true">文</span>
+          <span class="hanko-seal" aria-hidden="true"><span>戰</span><span>氣</span></span>
           <span class="brand-text">
             <span class="brand-name">{{ DOJO_INFO.name }}</span>
             <span class="brand-sub">{{ DOJO_INFO.englishName }}</span>
