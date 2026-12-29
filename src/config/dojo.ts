@@ -40,7 +40,7 @@ export const DOJO_INFO = {
    *
    * 留空時，網站會自動顯示下方內建的 20 部官方精選影片。
    */
-  googleSheetCsvUrl: 'https://drive.google.com/uc?export=download&id=1ZOnisu5Bah5bWzFhwXrE7UCxK5Na90Qi',
+  googleSheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTDsbGXxGD3fq7hVwIeOWv5A5JQnBJj-NnWf8WBGFkyYOw6MbMxcyPFL9n9q7e4zBy5jEQ4qQ9vEfN1/pub?output=csv',
 }
 
 export const SCHEDULE_ITEMS = [

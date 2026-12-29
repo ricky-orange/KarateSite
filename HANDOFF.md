@@ -23,7 +23,7 @@
 ## 3. 下一步（Next Action）
 1. 在已安裝 Node.js 的環境執行 `npm install` 與 `npm run build` 驗證零型別與建置錯誤。
 2. 確認本機 `npm run dev` 畫面與手機版響應式排版。
-3. 目前 `src/config/dojo.ts` 已填入 Google Drive `.csv` 檔案連結 (`1ZOnisu5Bah5bWzFhwXrE7UCxK5Na90Qi`)；建議之後轉存為原生 Google 試算表並「發布到網路 → CSV」以避免瀏覽器 CORS 阻擋並方便教練手機直接編輯。
+3. 已完成串接正式發布的 Google 試算表 CSV 連結（`src/config/dojo.ts`）。
 4. 初始化 Git / 推送到 GitHub repo `KarateSite`，並於 Repo Settings → Pages 選擇 GitHub Actions。
 5. （選用）待 AI 生圖額度重置後，可視需求以 AI 精修覆蓋 `belt-ceremony.jpg`、`self-defense.jpg` 或 `kids-focus.jpg`。
 
