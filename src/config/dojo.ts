@@ -15,6 +15,31 @@ export interface GalleryItem {
   layout: 'wide' | 'portrait'
 }
 
+export interface FeaturedProgram {
+  code: string
+  sectionTitle: string
+  src: string
+  alt: string
+  tag: string
+  headline: string
+  description: string
+  aspect: 'square' | 'wide'
+}
+
+export interface ExchangePhoto {
+  src: string
+  alt: string
+  caption: string
+  layout: 'portrait' | 'wide'
+}
+
+export interface ExchangeSection {
+  tag: string
+  title: string
+  description: string
+  photos: ExchangePhoto[]
+}
+
 export const DOJO_INFO = {
   name: '高雄文化空手道館',
   englishName: 'KAOHSIUNG CULTURE KARATE-DO',
@@ -116,12 +141,75 @@ export const DEFAULT_VIDEOS: DojoVideo[] = [
   { id: 'JOiLP2sql_0', category: '對打與反應', title: '反應與距離感練習' },
 ]
 
+export const FEATURED_PROGRAMS: FeaturedProgram[] = [
+  {
+    code: 'PROGRAM 01',
+    sectionTitle: '兒童空手道',
+    src: './images/kids-sparring.jpg',
+    alt: '戴上藍色護具的小學員專注練習空手道',
+    tag: '專注・自信',
+    headline: '專注，從每一次練習開始',
+    description: '在練習中培養孩子的專注力、勇氣與自信。',
+    aspect: 'square',
+  },
+  {
+    code: 'PROGRAM 02',
+    sectionTitle: '護身武道',
+    src: './images/self-defense.jpg',
+    alt: '總教練示範教學現場的護身應用與距離控制',
+    tag: '成人・護身應用',
+    headline: '教學現場的護身應用',
+    description: '重視距離、身體控制與臨場判斷。',
+    aspect: 'wide',
+  },
+]
+
+export const EXCHANGE_SECTION: ExchangeSection = {
+  tag: '國際交流・師範指導・友館切磋',
+  title: '以武會友，敞開大門迎接每一次交流',
+  description:
+    '從日本北海道師範蒞臨指導、外籍學者跨海習武，到國手與友館精英來訪切磋，高雄文化空手道館始終秉持「以武會友」的精神，讓學員在每一次珍貴交流中拓展更寬廣的武道視野。',
+  photos: [
+    {
+      src: './images/exchange-guest.jpg',
+      alt: '南華大學 Thomas 教授來本館學習，與總教練於戰氣掛軸前合影',
+      caption: '南華大學 Thomas 教授來本館學習',
+      layout: 'portrait',
+    },
+    {
+      src: './images/exchange-group-3.jpg',
+      alt: '日本北海道運動少年團空手道修道院大山建司師範來訪與指導學員合影',
+      caption: '日本北海道運動少年團 空手道修道院・大山建司師範來訪指導',
+      layout: 'wide',
+    },
+    {
+      src: './images/exchange-group-2.jpg',
+      alt: '韓門武集的精英們來訪高雄文化空手道館交流合影',
+      caption: '韓門武集的精英們來訪交流',
+      layout: 'wide',
+    },
+    {
+      src: './images/exchange-group-1.jpg',
+      alt: '空手道國手王翌達應邀來訪高雄文化空手道館合影',
+      caption: '國手王翌達應邀來訪',
+      layout: 'wide',
+    },
+  ],
+}
+
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     src: './images/hero.jpg',
     alt: '高雄文化空手道館全齡同步出拳練習',
     caption: '跨世代同堂練習，從孩子到大人一起在專注中成長。',
     tag: '全齡練習',
+    layout: 'wide',
+  },
+  {
+    src: './images/kids-practice.jpg',
+    alt: '兒童黑帶學員在道場神情專注練習基本架勢',
+    caption: '在同儕與師長陪伴下反覆練習，將基本功內化成穩定與自信。',
+    tag: '道場實練',
     layout: 'wide',
   },
   {
@@ -147,9 +235,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
   },
   {
     src: './images/self-defense.jpg',
-    alt: '教練示範護身壓制與倒地防身技術',
-    caption: '以松濤流為根基的護身應用，重視控制、安全與臨場判斷。',
-    tag: '護身應用',
+    alt: '總教練示範護身應用與倒地壓制技術',
+    caption: '以松濤流為根基的護身應用，重視距離、身體控制與臨場判斷。',
+    tag: '護身武道',
     layout: 'wide',
   },
   {
@@ -160,10 +248,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     layout: 'wide',
   },
   {
-    src: './images/kids-focus.jpg',
-    alt: '白帶小朋友神情專注練習直拳',
-    caption: '眼神定住、呼吸放慢，小小年紀也能展現沉穩氣勢。',
-    tag: '專注時刻',
+    src: './images/kids-sparring.jpg',
+    alt: '戴上藍色拳套的小學員眼神專注練習對打架勢',
+    caption: '專注，從每一次練習開始，在安全防護下培養孩子的勇氣與反應。',
+    tag: '兒童空手道',
     layout: 'portrait',
   },
 ]

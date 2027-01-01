@@ -3,6 +3,8 @@ import { onMounted, onUnmounted, ref } from 'vue'
 import VideoHub from './components/VideoHub.vue'
 import {
   DOJO_INFO,
+  EXCHANGE_SECTION,
+  FEATURED_PROGRAMS,
   GALLERY_ITEMS,
   SCHEDULE_ITEMS,
   type GalleryItem,
@@ -93,9 +95,10 @@ onUnmounted(() => {
         <nav class="nav-links" aria-label="主選單">
           <a href="#winter-camp">寒假班</a>
           <a href="#philosophy">道館精神</a>
-          <a href="#programs">親子課程</a>
+          <a href="#programs">課程特色</a>
           <a href="#videos">教學影音</a>
           <a href="#gallery">道場紀實</a>
+          <a href="#exchange">對外交流</a>
           <a href="#contact" class="nav-cta">課表與聯絡</a>
         </nav>
 
@@ -118,9 +121,10 @@ onUnmounted(() => {
       <div class="mobile-drawer" :class="{ open: mobileMenuOpen }">
         <a href="#winter-camp" @click="closeMobileMenu">寒假班招生中</a>
         <a href="#philosophy" @click="closeMobileMenu">道館精神</a>
-        <a href="#programs" @click="closeMobileMenu">親子與課程特色</a>
+        <a href="#programs" @click="closeMobileMenu">兒童空手道與護身武道</a>
         <a href="#videos" @click="closeMobileMenu">教學影音館</a>
         <a href="#gallery" @click="closeMobileMenu">道場紀實</a>
+        <a href="#exchange" @click="closeMobileMenu">國際與對外交流</a>
         <a href="#contact" @click="closeMobileMenu">課表、交通與聯絡</a>
       </div>
     </header>
@@ -299,6 +303,48 @@ onUnmounted(() => {
             </p>
           </div>
 
+          <!-- Coach Spotlight: PROGRAM 01 兒童空手道 & PROGRAM 02 護身武道 -->
+          <div class="featured-programs-grid">
+            <div
+              v-for="(prog, idx) in FEATURED_PROGRAMS"
+              :key="prog.code"
+              class="featured-program-block"
+              v-reveal="idx * 120"
+            >
+              <div class="featured-program-head">
+                <div class="featured-program-code">{{ prog.code }}</div>
+                <h3 class="featured-program-heading">{{ prog.sectionTitle }}</h3>
+              </div>
+              <article class="featured-program-card">
+                <button
+                  type="button"
+                  class="featured-program-media"
+                  :aria-label="`檢視大圖：${prog.sectionTitle}`"
+                  @click="
+                    openPhoto({
+                      src: prog.src,
+                      alt: prog.alt,
+                      caption: `${prog.headline} — ${prog.description}`,
+                      tag: prog.sectionTitle,
+                      layout: prog.aspect === 'wide' ? 'wide' : 'portrait',
+                    })
+                  "
+                >
+                  <img
+                    :src="prog.src"
+                    :alt="prog.alt"
+                    v-parallax="{ speed: idx === 0 ? -0.1 : -0.13, scale: 1.16 }"
+                  />
+                </button>
+                <div class="featured-program-body">
+                  <div class="program-tag">{{ prog.tag }}</div>
+                  <h4>{{ prog.headline }}</h4>
+                  <p>{{ prog.description }}</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
           <div class="programs-grid">
             <article class="program-card" v-reveal="0">
               <div class="program-card-media">
@@ -337,16 +383,16 @@ onUnmounted(() => {
             <article class="program-card" v-reveal="220">
               <div class="program-card-media">
                 <img
-                  :src="img('self-defense.jpg')"
-                  alt="教練示範護身壓制技術"
+                  :src="img('kids-practice.jpg')"
+                  alt="兒童與道館成員專注進行團體練習"
                   v-parallax="{ speed: -0.09, scale: 1.16 }"
                 />
               </div>
               <div class="program-card-body">
-                <div class="program-tag">親子與全齡進階</div>
-                <h3>紮實護身與防身觀念</h3>
+                <div class="program-tag">團體實練與反應</div>
+                <h3>在切磋中建立節奏與膽識</h3>
                 <p>
-                  從安全倒法、距離判斷到實用的護身控制技巧，歡迎父母與孩子一起感受武道的紀律與活力。
+                  由師長親自示範引導，從距離感、攻防節奏到實戰專注度，陪伴親子與各年齡學員穩定成長。
                 </p>
               </div>
             </article>
@@ -392,6 +438,51 @@ onUnmounted(() => {
               </div>
             </button>
           </div>
+        </div>
+      </section>
+
+      <!-- 6.5 International & Dojo Exchange (Unified Single Block) -->
+      <section id="exchange" class="band-paper-deep section-pad">
+        <div class="container">
+          <div class="section-head-center" v-reveal>
+            <div class="eyebrow">Exchange &amp; Fellowship</div>
+            <h2 class="section-title">國際與對外交流</h2>
+          </div>
+
+          <article class="exchange-feature-card" v-reveal="{ variant: 'scale' }">
+            <div class="exchange-mosaic">
+              <button
+                v-for="(photo, idx) in EXCHANGE_SECTION.photos"
+                :key="photo.src"
+                type="button"
+                class="exchange-mosaic-tile"
+                :aria-label="`檢視大圖：${photo.alt}`"
+                @click="
+                  openPhoto({
+                    src: photo.src,
+                    alt: photo.alt,
+                    caption: photo.caption,
+                    tag: EXCHANGE_SECTION.tag,
+                    layout: photo.layout,
+                  })
+                "
+              >
+                <img
+                  :src="photo.src"
+                  :alt="photo.alt"
+                  loading="lazy"
+                  v-parallax="{ speed: idx % 2 === 0 ? -0.08 : -0.11, scale: 1.14 }"
+                />
+                <span class="exchange-mosaic-caption">{{ photo.caption }}</span>
+              </button>
+            </div>
+
+            <div class="exchange-feature-body">
+              <div class="program-tag">{{ EXCHANGE_SECTION.tag }}</div>
+              <h3>{{ EXCHANGE_SECTION.title }}</h3>
+              <p>{{ EXCHANGE_SECTION.description }}</p>
+            </div>
+          </article>
         </div>
       </section>
 
